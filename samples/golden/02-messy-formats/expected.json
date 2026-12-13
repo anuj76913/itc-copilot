@@ -1,0 +1,341 @@
+{
+  "dataset": "02-messy-formats",
+  "description": "Real-world export quirks: a Tally-style XLSX and a SAP-style CSV, each with its own GSTR-2B (one Purchase Register and one GSTR-2B per month). Tests import, cleanup and validation; every valid row then matches exactly.",
+  "review_status": "DRAFT - pending CA review",
+  "rule_table_version": "draft-1",
+  "period": "2026-11",
+  "buyer_gstin": "27ZZZCB0001B1Z1",
+  "files": {
+    "tally": {
+      "purchase_register": "purchase_register_tally.xlsx",
+      "portal": [
+        "gstr2b_tally.json"
+      ]
+    },
+    "sap": {
+      "purchase_register": "purchase_register_sap.csv",
+      "portal": [
+        "gstr2b_sap.json"
+      ]
+    }
+  },
+  "edge_cases_covered": [
+    "IMP-03",
+    "IMP-04",
+    "IMP-05",
+    "IMP-06",
+    "IMP-08",
+    "IMP-09",
+    "IMP-10",
+    "IMP-11",
+    "IMP-12",
+    "IMP-13",
+    "IMP-24",
+    "VAL-01",
+    "VAL-02",
+    "VAL-05"
+  ],
+  "expected_import": {
+    "purchase_register_tally.xlsx": {
+      "sheet": "Purchase Register",
+      "header_row": 5,
+      "skipped_rows": [
+        {
+          "ref": "purchase_register_tally.xlsx#Purchase Register!1",
+          "reason": "TITLE_ROW"
+        },
+        {
+          "ref": "purchase_register_tally.xlsx#Purchase Register!2",
+          "reason": "TITLE_ROW"
+        },
+        {
+          "ref": "purchase_register_tally.xlsx#Purchase Register!3",
+          "reason": "TITLE_ROW"
+        },
+        {
+          "ref": "purchase_register_tally.xlsx#Purchase Register!4",
+          "reason": "BLANK_ROW"
+        },
+        {
+          "ref": "purchase_register_tally.xlsx#Purchase Register!15",
+          "reason": "BLANK_ROW"
+        },
+        {
+          "ref": "purchase_register_tally.xlsx#Purchase Register!16",
+          "reason": "TOTAL_ROW"
+        }
+      ],
+      "invalid_rows": [
+        {
+          "ref": "purchase_register_tally.xlsx#Purchase Register!11",
+          "reason": "GSTIN_INVALID"
+        },
+        {
+          "ref": "purchase_register_tally.xlsx#Purchase Register!12",
+          "reason": "INVOICE_NO_MISSING"
+        },
+        {
+          "ref": "purchase_register_tally.xlsx#Purchase Register!14",
+          "reason": "EXCEL_ERROR_CELL"
+        }
+      ]
+    },
+    "purchase_register_sap.csv": {
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "header_row": 1,
+      "left_out_rows": [
+        {
+          "ref": "purchase_register_sap.csv#line:3",
+          "reason": "OTHER_BUYER_GSTIN"
+        }
+      ],
+      "invalid_rows": []
+    },
+    "invoices": [
+      {
+        "ref": "purchase_register_tally.xlsx#Purchase Register!6",
+        "supplier_gstin": "27ZZZCA0001A1Z4",
+        "invoice_no_raw": "INV-3001",
+        "invoice_date": "2026-11-04",
+        "doc_type": "INVOICE",
+        "taxable_value": "108000.00",
+        "igst": "0.00",
+        "cgst": "9720.00",
+        "sgst": "9720.00",
+        "cess": "0.00"
+      },
+      {
+        "ref": "purchase_register_tally.xlsx#Purchase Register!7",
+        "supplier_gstin": "27ZZZCA0002A1Z3",
+        "invoice_no_raw": "BP-3002",
+        "invoice_date": "2026-11-05",
+        "doc_type": "INVOICE",
+        "taxable_value": "54000.00",
+        "igst": "0.00",
+        "cgst": "4860.00",
+        "sgst": "4860.00",
+        "cess": "0.00"
+      },
+      {
+        "ref": "purchase_register_tally.xlsx#Purchase Register!8",
+        "supplier_gstin": "27ZZZCA0005A1Z0",
+        "invoice_no_raw": "0045",
+        "invoice_date": "2026-11-06",
+        "doc_type": "INVOICE",
+        "taxable_value": "20000.00",
+        "igst": "0.00",
+        "cgst": "1800.00",
+        "sgst": "1800.00",
+        "cess": "0.00"
+      },
+      {
+        "ref": "purchase_register_tally.xlsx#Purchase Register!9",
+        "supplier_gstin": "27ZZZCA0006A1ZZ",
+        "invoice_no_raw": "OS-3004",
+        "invoice_date": "2026-11-07",
+        "doc_type": "INVOICE",
+        "taxable_value": "12000.00",
+        "igst": "0.00",
+        "cgst": "1080.00",
+        "sgst": "1080.00",
+        "cess": "0.00"
+      },
+      {
+        "ref": "purchase_register_tally.xlsx#Purchase Register!10",
+        "supplier_gstin": "27ZZZCA0001A1Z4",
+        "invoice_no_raw": "CN-3005",
+        "invoice_date": "2026-11-08",
+        "doc_type": "CREDIT_NOTE",
+        "taxable_value": "-5000.00",
+        "igst": "0.00",
+        "cgst": "-450.00",
+        "sgst": "-450.00",
+        "cess": "0.00"
+      },
+      {
+        "ref": "purchase_register_tally.xlsx#Purchase Register!13",
+        "supplier_gstin": "24ZZZCA0004A1Z7",
+        "invoice_no_raw": "DC-3008",
+        "invoice_date": "2026-11-11",
+        "doc_type": "INVOICE",
+        "taxable_value": "200000.00",
+        "igst": "36000.00",
+        "cgst": "0.00",
+        "sgst": "0.00",
+        "cess": "0.00"
+      },
+      {
+        "ref": "purchase_register_sap.csv#line:2",
+        "supplier_gstin": "27ZZZCA0014A1ZZ",
+        "invoice_no_raw": "CB-4001",
+        "invoice_date": "2026-11-12",
+        "doc_type": "INVOICE",
+        "taxable_value": "15000.00",
+        "igst": "0.00",
+        "cgst": "1350.00",
+        "sgst": "1350.00",
+        "cess": "0.00"
+      },
+      {
+        "ref": "purchase_register_sap.csv#line:4",
+        "supplier_gstin": "27ZZZCA0006A1ZZ",
+        "invoice_no_raw": "OS-4003",
+        "invoice_date": "2026-11-13",
+        "doc_type": "CREDIT_NOTE",
+        "taxable_value": "-2000.00",
+        "igst": "0.00",
+        "cgst": "-180.00",
+        "sgst": "-180.00",
+        "cess": "0.00"
+      }
+    ]
+  },
+  "expected_rows": [
+    {
+      "case": "M01",
+      "file_set": "tally",
+      "description": "Valid row after cleanup matches the portal exactly",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_tally.xlsx#Purchase Register!6"
+      ],
+      "portal": [
+        "gstr2b_tally.json#b2b/0/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "M02",
+      "file_set": "tally",
+      "description": "Valid row after cleanup matches the portal exactly",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_tally.xlsx#Purchase Register!7"
+      ],
+      "portal": [
+        "gstr2b_tally.json#b2b/1/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "M03",
+      "file_set": "tally",
+      "description": "Valid row after cleanup matches the portal exactly",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_tally.xlsx#Purchase Register!8"
+      ],
+      "portal": [
+        "gstr2b_tally.json#b2b/2/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "M04",
+      "file_set": "tally",
+      "description": "Valid row after cleanup matches the portal exactly",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_tally.xlsx#Purchase Register!9"
+      ],
+      "portal": [
+        "gstr2b_tally.json#b2b/3/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "M05",
+      "file_set": "tally",
+      "description": "Valid row after cleanup matches the portal exactly",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_tally.xlsx#Purchase Register!10"
+      ],
+      "portal": [
+        "gstr2b_tally.json#cdnr/0/nt/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "M06",
+      "file_set": "tally",
+      "description": "Valid row after cleanup matches the portal exactly",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_tally.xlsx#Purchase Register!13"
+      ],
+      "portal": [
+        "gstr2b_tally.json#b2b/4/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "M07",
+      "file_set": "sap",
+      "description": "Valid row after cleanup matches the portal exactly",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_sap.csv#line:2"
+      ],
+      "portal": [
+        "gstr2b_sap.json#b2b/0/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "M08",
+      "file_set": "sap",
+      "description": "Valid row after cleanup matches the portal exactly",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_sap.csv#line:4"
+      ],
+      "portal": [
+        "gstr2b_sap.json#cdnr/0/nt/0"
+      ],
+      "candidates": []
+    }
+  ],
+  "expected_hints": []
+}

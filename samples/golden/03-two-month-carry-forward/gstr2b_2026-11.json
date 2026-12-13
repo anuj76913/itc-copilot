@@ -1,0 +1,105 @@
+{
+  "data": {
+    "gstin": "27ZZZCB0001B1Z1",
+    "rtnprd": "112026",
+    "version": "sample-1.0",
+    "gendt": "14-12-2026",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "27ZZZCA0001A1Z4",
+          "trdnm": "Alpha Steel Works",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV-2101",
+              "dt": "06-11-2026",
+              "typ": "R",
+              "val": 41300.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 35000.0,
+                  "igst": 0.0,
+                  "cgst": 3150.0,
+                  "sgst": 3150.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27ZZZCA0002A1Z3",
+          "trdnm": "Bharat Packaging",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "BP-801",
+              "dt": "28-10-2026",
+              "typ": "R",
+              "val": 30680.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 26000.0,
+                  "igst": 0.0,
+                  "cgst": 2340.0,
+                  "sgst": 2340.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "b2ba": [
+        {
+          "ctin": "27ZZZCA0009A1ZW",
+          "trdnm": "Indus Hardware",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "oinum": "IH-90",
+              "oidt": "15-10-2026",
+              "inum": "IH-90",
+              "dt": "15-10-2026",
+              "typ": "R",
+              "val": 35400.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 30000.0,
+                  "igst": 0.0,
+                  "cgst": 2700.0,
+                  "sgst": 2700.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cdnr": [],
+      "impg": []
+    }
+  }
+}

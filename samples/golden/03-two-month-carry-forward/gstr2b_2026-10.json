@@ -1,0 +1,73 @@
+{
+  "data": {
+    "gstin": "27ZZZCB0001B1Z1",
+    "rtnprd": "102026",
+    "version": "sample-1.0",
+    "gendt": "14-11-2026",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "27ZZZCA0001A1Z4",
+          "trdnm": "Alpha Steel Works",
+          "supfildt": "11-11-2026",
+          "supprd": "102026",
+          "inv": [
+            {
+              "inum": "INV-2001",
+              "dt": "05-10-2026",
+              "typ": "R",
+              "val": 47200.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 40000.0,
+                  "igst": 0.0,
+                  "cgst": 3600.0,
+                  "sgst": 3600.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27ZZZCA0009A1ZW",
+          "trdnm": "Indus Hardware",
+          "supfildt": "11-11-2026",
+          "supprd": "102026",
+          "inv": [
+            {
+              "inum": "IH-90",
+              "dt": "15-10-2026",
+              "typ": "R",
+              "val": 29500.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 25000.0,
+                  "igst": 0.0,
+                  "cgst": 2250.0,
+                  "sgst": 2250.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "b2ba": [],
+      "cdnr": [],
+      "impg": []
+    }
+  }
+}

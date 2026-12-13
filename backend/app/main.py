@@ -1,0 +1,80 @@
+"""FastAPI application factory."""
+
+from collections.abc import Awaitable, Callable
+
+from fastapi import FastAPI, Request, Response
+
+from app.api import (
+    ai,
+    auth,
+    auto_import,
+    health,
+    matching,
+    metrics,
+    periods,
+    reminders,
+    review,
+    runs,
+    samples,
+)
+from app.api.errors import register_error_handlers
+from app.logging_config import configure_logging
+from app.settings import Settings, get_settings
+
+
+def check_settings(settings: Settings) -> None:
+    """Refuse to start a shared environment without sign-in (SEC-04)."""
+    if settings.app_env in ("staging", "production") and not settings.auth_required:
+        raise RuntimeError("AUTH_ENABLED must be on in staging and production.")
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    configure_logging(settings.log_level)
+    check_settings(settings)
+
+    app = FastAPI(
+        title="ITC Copilot API",
+        version=settings.app_version,
+        docs_url="/api/docs",
+        openapi_url="/api/openapi.json",
+    )
+    register_error_handlers(app)
+
+    @app.middleware("http")
+    async def security_headers(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        if request.url.path.startswith("/api") and not request.url.path.startswith("/api/docs"):
+            response.headers.setdefault("Cache-Control", "no-store")
+            response.headers.setdefault(
+                "Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'"
+            )
+        if settings.secure_cookies:
+            response.headers.setdefault(
+                "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+            )
+        return response
+
+    for module in (
+        health,
+        auth,
+        runs,
+        matching,
+        review,
+        ai,
+        reminders,
+        periods,
+        metrics,
+        auto_import,
+        samples,
+    ):
+        app.include_router(module.router, prefix="/api")
+    return app
+
+
+app = create_app()

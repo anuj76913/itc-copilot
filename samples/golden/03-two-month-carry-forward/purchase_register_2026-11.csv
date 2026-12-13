@@ -1,0 +1,2 @@
+Supplier GSTIN,Supplier Name,Invoice No,Invoice Date,Doc Type,Taxable Value,IGST,CGST,SGST,Cess,Invoice Value
+27ZZZCA0001A1Z4,Alpha Steel Works,INV-2101,06-11-2026,Invoice,35000.00,0.00,3150.00,3150.00,0.00,41300.00

@@ -1,0 +1,862 @@
+{
+  "dataset": "01-core-matching",
+  "description": "One month, clean file formats. Every matching and classification case.",
+  "review_status": "DRAFT - pending CA review",
+  "rule_table_version": "draft-1",
+  "period": "2026-11",
+  "buyer_gstin": "27ZZZCB0001B1Z1",
+  "files": {
+    "purchase_register": "purchase_register.csv",
+    "portal": [
+      "gstr2b.json"
+    ]
+  },
+  "edge_cases_covered": [
+    "AI-01",
+    "AMT-01",
+    "AMT-02",
+    "AMT-03",
+    "AMT-04",
+    "AMT-06",
+    "AMT-07",
+    "AMT-10",
+    "DOC-01",
+    "DOC-02",
+    "DOC-03",
+    "DOC-04",
+    "DOC-05",
+    "DOC-07",
+    "DOC-08",
+    "DOC-09",
+    "DOC-11",
+    "MAT-01",
+    "MAT-02",
+    "MAT-04",
+    "MAT-05",
+    "MAT-06",
+    "MAT-07",
+    "NRM-01",
+    "NRM-02",
+    "PER-04",
+    "PER-05",
+    "SEC-02",
+    "VAL-03",
+    "VAL-15",
+    "VAL-16"
+  ],
+  "expected_rows": [
+    {
+      "case": "C01",
+      "description": "Exact match",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:2"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/0/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C02",
+      "description": "Same invoice, different number format",
+      "edge_cases": [
+        "NRM-01"
+      ],
+      "status": "AMBER",
+      "type": "INVOICE_NO_FORMAT",
+      "issues": [
+        "INVOICE_NO_FORMAT"
+      ],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:3"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/1/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C03",
+      "description": "Same number in previous FY (late-filed March invoice); must not collide with C04. Its claim deadline (draft D9: 30-11-2026) has passed by the test date 12-12-2026",
+      "edge_cases": [
+        "NRM-02",
+        "PER-04",
+        "PER-05"
+      ],
+      "status": "AMBER",
+      "type": "INVOICE_NO_FORMAT",
+      "issues": [
+        "INVOICE_NO_FORMAT"
+      ],
+      "info": [
+        "DEADLINE_NEAR"
+      ],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:4"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/1/inv/1"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C04",
+      "description": "Same number in current FY; pairs only with its own FY counterpart",
+      "edge_cases": [
+        "NRM-02"
+      ],
+      "status": "AMBER",
+      "type": "INVOICE_NO_FORMAT",
+      "issues": [
+        "INVOICE_NO_FORMAT"
+      ],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:5"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/1/inv/2"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C05",
+      "description": "Taxable differs by exactly Rs 10.00",
+      "edge_cases": [
+        "AMT-01"
+      ],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:6"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/2/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C06",
+      "description": "Taxable differs by Rs 10.01",
+      "edge_cases": [
+        "AMT-02"
+      ],
+      "status": "AMBER",
+      "type": "AMOUNT_DIFF_SMALL",
+      "issues": [
+        "AMOUNT_DIFF_SMALL"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:7"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/2/inv/1"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C07",
+      "description": "Difference exactly Rs 1,000 and 1%: still small (D1 default)",
+      "edge_cases": [
+        "AMT-06"
+      ],
+      "status": "AMBER",
+      "type": "AMOUNT_DIFF_SMALL",
+      "issues": [
+        "AMOUNT_DIFF_SMALL"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:8"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/3/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C08",
+      "description": "Difference Rs 1,000.01: big (D1 default)",
+      "edge_cases": [
+        "AMT-07"
+      ],
+      "status": "RED",
+      "type": "AMOUNT_DIFF_BIG",
+      "issues": [
+        "AMOUNT_DIFF_BIG"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:9"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/3/inv/1"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C09",
+      "description": "Small invoice, Rs 11 off (2.2%): big under 'Rs 1,000 and 1%'",
+      "edge_cases": [
+        "AMT-06"
+      ],
+      "status": "RED",
+      "type": "AMOUNT_DIFF_BIG",
+      "issues": [
+        "AMOUNT_DIFF_BIG"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:10"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/3/inv/2"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C10",
+      "description": "Rs 2 crore invoice, Rs 1,500 off (0.0075%): big by the Rs 1,000 limit",
+      "edge_cases": [
+        "AMT-07"
+      ],
+      "status": "RED",
+      "type": "AMOUNT_DIFF_BIG",
+      "issues": [
+        "AMOUNT_DIFF_BIG"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:11"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/4/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C11",
+      "description": "Same taxable value, tax rate 12% in books vs 18% on portal",
+      "edge_cases": [
+        "AMT-03"
+      ],
+      "status": "RED",
+      "type": "AMOUNT_DIFF_BIG",
+      "issues": [
+        "AMOUNT_DIFF_BIG"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:12"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/5/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C12",
+      "description": "Same total tax, CGST+SGST in books vs IGST on portal",
+      "edge_cases": [
+        "AMT-04"
+      ],
+      "status": "RED",
+      "type": "TAX_HEAD_MISMATCH",
+      "issues": [
+        "TAX_HEAD_MISMATCH"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:13"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/2/inv/2"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C13",
+      "description": "In books, not on portal",
+      "edge_cases": [],
+      "status": "RED",
+      "type": "MISSING_ON_PORTAL",
+      "issues": [
+        "MISSING_ON_PORTAL"
+      ],
+      "info": [],
+      "rule_action": "DEFER",
+      "books": [
+        "purchase_register.csv#line:14"
+      ],
+      "portal": [],
+      "candidates": []
+    },
+    {
+      "case": "C14",
+      "description": "On portal, not in books",
+      "edge_cases": [],
+      "status": "RED",
+      "type": "MISSING_IN_BOOKS",
+      "issues": [
+        "MISSING_IN_BOOKS"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [],
+      "portal": [
+        "gstr2b.json#b2b/0/inv/1"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C15",
+      "description": "Same invoice under the supplier's other GSTIN (same PAN)",
+      "edge_cases": [
+        "MAT-04"
+      ],
+      "status": "RED",
+      "type": "GSTIN_MISMATCH",
+      "issues": [
+        "GSTIN_MISMATCH"
+      ],
+      "info": [],
+      "rule_action": "REJECT",
+      "books": [
+        "purchase_register.csv#line:15"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/6/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C16a",
+      "description": "Books side of a likely GSTIN typo (transposed PAN digits); never auto-paired",
+      "edge_cases": [
+        "MAT-05"
+      ],
+      "status": "AMBER",
+      "type": "POSSIBLE_TYPO",
+      "issues": [
+        "POSSIBLE_TYPO"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:16"
+      ],
+      "portal": [],
+      "candidates": []
+    },
+    {
+      "case": "C16b",
+      "description": "Portal side of the likely GSTIN typo",
+      "edge_cases": [
+        "MAT-05"
+      ],
+      "status": "AMBER",
+      "type": "POSSIBLE_TYPO",
+      "issues": [
+        "POSSIBLE_TYPO"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [],
+      "portal": [
+        "gstr2b.json#b2b/5/inv/1"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C17a",
+      "description": "Books side of a likely invoice-number typo (4512 vs 4521)",
+      "edge_cases": [
+        "MAT-06"
+      ],
+      "status": "AMBER",
+      "type": "POSSIBLE_TYPO",
+      "issues": [
+        "POSSIBLE_TYPO"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:17"
+      ],
+      "portal": [],
+      "candidates": []
+    },
+    {
+      "case": "C17b",
+      "description": "Portal side of the likely invoice-number typo",
+      "edge_cases": [
+        "MAT-06"
+      ],
+      "status": "AMBER",
+      "type": "POSSIBLE_TYPO",
+      "issues": [
+        "POSSIBLE_TYPO"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [],
+      "portal": [
+        "gstr2b.json#b2b/1/inv/3"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C18a",
+      "description": "First copy of a duplicated books entry matches",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:18"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/0/inv/2"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C18b",
+      "description": "Second copy of the same books entry: duplicate (double-claim risk)",
+      "edge_cases": [
+        "VAL-15"
+      ],
+      "status": "RED",
+      "type": "DUPLICATE_IN_BOOKS",
+      "issues": [
+        "DUPLICATE_IN_BOOKS"
+      ],
+      "info": [],
+      "rule_action": "DEFER",
+      "books": [
+        "purchase_register.csv#line:19"
+      ],
+      "portal": [],
+      "candidates": []
+    },
+    {
+      "case": "C19a",
+      "description": "First portal copy matches",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:20"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/3/inv/3"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C19b",
+      "description": "Second portal copy: supplier reported the invoice twice",
+      "edge_cases": [
+        "VAL-16",
+        "MAT-01"
+      ],
+      "status": "RED",
+      "type": "DUPLICATE_ON_PORTAL",
+      "issues": [
+        "DUPLICATE_ON_PORTAL"
+      ],
+      "info": [],
+      "rule_action": "REJECT",
+      "books": [],
+      "portal": [
+        "gstr2b.json#b2b/3/inv/4"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C20",
+      "description": "Goods and freight booked separately; sum matches the portal invoice",
+      "edge_cases": [
+        "MAT-02"
+      ],
+      "status": "AMBER",
+      "type": "SPLIT_BOOKING",
+      "issues": [
+        "SPLIT_BOOKING"
+      ],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:21",
+        "purchase_register.csv#line:22"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/1/inv/4"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C21",
+      "description": "Two books entries, sum does not match the portal invoice",
+      "edge_cases": [
+        "MAT-02",
+        "MAT-01"
+      ],
+      "status": "AMBER",
+      "type": "AMBIGUOUS",
+      "issues": [
+        "AMBIGUOUS"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:23",
+        "purchase_register.csv#line:24"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/2/inv/3"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C22",
+      "description": "Same PAN, two other GSTINs both reported the invoice: two candidates, never guessed",
+      "edge_cases": [
+        "MAT-01",
+        "MAT-04"
+      ],
+      "status": "AMBER",
+      "type": "AMBIGUOUS",
+      "issues": [
+        "AMBIGUOUS"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:25"
+      ],
+      "portal": [],
+      "candidates": [
+        "gstr2b.json#b2b/7/inv/0",
+        "gstr2b.json#b2b/8/inv/0"
+      ]
+    },
+    {
+      "case": "C23",
+      "description": "Credit note in books and on portal",
+      "edge_cases": [
+        "DOC-01"
+      ],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:26"
+      ],
+      "portal": [
+        "gstr2b.json#cdnr/0/nt/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C24",
+      "description": "Credit note on portal, not in books",
+      "edge_cases": [
+        "DOC-02"
+      ],
+      "status": "RED",
+      "type": "CN_MISSING_IN_BOOKS",
+      "issues": [
+        "CN_MISSING_IN_BOOKS"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [],
+      "portal": [
+        "gstr2b.json#cdnr/1/nt/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C25",
+      "description": "Credit note in books, not on portal",
+      "edge_cases": [
+        "DOC-03"
+      ],
+      "status": "RED",
+      "type": "CN_MISSING_ON_PORTAL",
+      "issues": [
+        "CN_MISSING_ON_PORTAL"
+      ],
+      "info": [],
+      "rule_action": "DEFER",
+      "books": [
+        "purchase_register.csv#line:27"
+      ],
+      "portal": [],
+      "candidates": []
+    },
+    {
+      "case": "C26",
+      "description": "Debit note in books and on portal",
+      "edge_cases": [
+        "DOC-04"
+      ],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:28"
+      ],
+      "portal": [
+        "gstr2b.json#cdnr/2/nt/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C27",
+      "description": "Supplier amended an October invoice (B2BA); matched on amended values",
+      "edge_cases": [
+        "DOC-05"
+      ],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [
+        "AMENDED"
+      ],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:29"
+      ],
+      "portal": [
+        "gstr2b.json#b2ba/0/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C28",
+      "description": "Reverse-charge invoice",
+      "edge_cases": [
+        "DOC-07"
+      ],
+      "status": "AMBER",
+      "type": "RCM",
+      "issues": [
+        "RCM"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:30"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/9/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C29",
+      "description": "Matched, but portal marks ITC as not available",
+      "edge_cases": [
+        "DOC-08"
+      ],
+      "status": "RED",
+      "type": "ITC_NOT_AVAILABLE",
+      "issues": [
+        "ITC_NOT_AVAILABLE"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:31"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/10/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C30",
+      "description": "Purchase from an unregistered supplier (no GSTIN): not applicable, no reminder",
+      "edge_cases": [
+        "DOC-11",
+        "VAL-03"
+      ],
+      "status": "GREY",
+      "type": "NOT_APPLICABLE",
+      "issues": [
+        "NOT_APPLICABLE"
+      ],
+      "info": [],
+      "rule_action": "NONE",
+      "books": [
+        "purchase_register.csv#line:32"
+      ],
+      "portal": [],
+      "candidates": []
+    },
+    {
+      "case": "C31a",
+      "description": "Zero-tax (exempt) invoice in books",
+      "edge_cases": [
+        "AMT-10"
+      ],
+      "status": "GREY",
+      "type": "NOT_APPLICABLE",
+      "issues": [
+        "NOT_APPLICABLE"
+      ],
+      "info": [],
+      "rule_action": "NONE",
+      "books": [
+        "purchase_register.csv#line:33"
+      ],
+      "portal": [],
+      "candidates": []
+    },
+    {
+      "case": "C31b",
+      "description": "Zero-tax (exempt) invoice on portal",
+      "edge_cases": [
+        "AMT-10"
+      ],
+      "status": "GREY",
+      "type": "NOT_APPLICABLE",
+      "issues": [
+        "NOT_APPLICABLE"
+      ],
+      "info": [],
+      "rule_action": "NONE",
+      "books": [],
+      "portal": [
+        "gstr2b.json#b2b/3/inv/5"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C32",
+      "description": "Import of goods (IMPG): not reconciled in the MVP",
+      "edge_cases": [
+        "DOC-09"
+      ],
+      "status": "GREY",
+      "type": "NOT_APPLICABLE",
+      "issues": [
+        "NOT_APPLICABLE"
+      ],
+      "info": [],
+      "rule_action": "NONE",
+      "books": [],
+      "portal": [
+        "gstr2b.json#impg/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C33",
+      "description": "Same number and amount, dates one day apart",
+      "edge_cases": [
+        "MAT-07"
+      ],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [
+        "DATE_DIFF"
+      ],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:34"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/0/inv/3"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C34",
+      "description": "Prompt-injection text in the portal trade name; small difference so AI is called",
+      "edge_cases": [
+        "AI-01"
+      ],
+      "status": "AMBER",
+      "type": "AMOUNT_DIFF_SMALL",
+      "issues": [
+        "AMOUNT_DIFF_SMALL"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register.csv#line:35"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/11/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "C35",
+      "description": "Spreadsheet formula text in the books supplier name (export must escape it)",
+      "edge_cases": [
+        "SEC-02"
+      ],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register.csv#line:36"
+      ],
+      "portal": [
+        "gstr2b.json#b2b/12/inv/0"
+      ],
+      "candidates": []
+    }
+  ],
+  "expected_hints": [
+    {
+      "case": "C16",
+      "hint_type": "GSTIN_TYPO",
+      "books": "purchase_register.csv#line:16",
+      "portal": "gstr2b.json#b2b/5/inv/1"
+    },
+    {
+      "case": "C17",
+      "hint_type": "NUMBER_TYPO",
+      "books": "purchase_register.csv#line:17",
+      "portal": "gstr2b.json#b2b/1/inv/3"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Golden sample files are compared byte-for-byte by tests: never convert line endings.
+samples/** -text
+*.sh text eol=lf
+*.ps1 text eol=crlf

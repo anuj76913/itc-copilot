@@ -1,0 +1,47 @@
+# Local development stack: PostgreSQL + backend (FastAPI) + frontend (nginx).
+#   cp .env.example .env   # optional; the defaults below work without it
+#   docker compose up --build
+# App: http://localhost:8080   API docs: http://localhost:8080/api/docs
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-itc}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-only}
+      POSTGRES_DB: ${POSTGRES_DB:-itc}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-itc}:${POSTGRES_PASSWORD:-change-me-local-only}@db:5432/${POSTGRES_DB:-itc}
+      SAMPLES_DIR: /samples
+    volumes:
+      - ./samples:/samples:ro # synthetic sample data for "Try it with sample data"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  db-data:

@@ -1,0 +1,179 @@
+{
+  "dataset": "03-two-month-carry-forward",
+  "description": "October then November. Open items from October are carried forward and matched against November's GSTR-2B.",
+  "review_status": "DRAFT - pending CA review",
+  "rule_table_version": "draft-1",
+  "periods": [
+    "2026-10",
+    "2026-11"
+  ],
+  "buyer_gstin": "27ZZZCB0001B1Z1",
+  "files": {
+    "2026-10": {
+      "purchase_register": "purchase_register_2026-10.csv",
+      "portal": [
+        "gstr2b_2026-10.json"
+      ]
+    },
+    "2026-11": {
+      "purchase_register": "purchase_register_2026-11.csv",
+      "portal": [
+        "gstr2b_2026-11.json"
+      ]
+    }
+  },
+  "decisions_before_lock": {
+    "2026-10": [
+      {
+        "books": "purchase_register_2026-10.csv#line:2",
+        "action": "ACCEPT"
+      },
+      {
+        "books": "purchase_register_2026-10.csv#line:3",
+        "action": "DEFER"
+      },
+      {
+        "books": "purchase_register_2026-10.csv#line:4",
+        "action": "PENDING"
+      }
+    ]
+  },
+  "expected_open_items_after_lock": {
+    "2026-10": [
+      "purchase_register_2026-10.csv#line:3",
+      "purchase_register_2026-10.csv#line:4"
+    ]
+  },
+  "edge_cases_covered": [
+    "DOC-05",
+    "DOC-06",
+    "PER-01",
+    "PER-02"
+  ],
+  "expected_rows": [
+    {
+      "case": "T01",
+      "period": "2026-10",
+      "description": "October: exact match",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_2026-10.csv#line:2"
+      ],
+      "portal": [
+        "gstr2b_2026-10.json#b2b/0/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "T02",
+      "period": "2026-10",
+      "description": "October: supplier has not filed yet",
+      "edge_cases": [
+        "PER-01"
+      ],
+      "status": "RED",
+      "type": "MISSING_ON_PORTAL",
+      "issues": [
+        "MISSING_ON_PORTAL"
+      ],
+      "info": [],
+      "rule_action": "DEFER",
+      "books": [
+        "purchase_register_2026-10.csv#line:3"
+      ],
+      "portal": [],
+      "candidates": []
+    },
+    {
+      "case": "T03",
+      "period": "2026-10",
+      "description": "October: supplier reported a lower amount",
+      "edge_cases": [],
+      "status": "RED",
+      "type": "AMOUNT_DIFF_BIG",
+      "issues": [
+        "AMOUNT_DIFF_BIG"
+      ],
+      "info": [],
+      "rule_action": "PENDING",
+      "books": [
+        "purchase_register_2026-10.csv#line:4"
+      ],
+      "portal": [
+        "gstr2b_2026-10.json#b2b/1/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "T04",
+      "period": "2026-11",
+      "description": "November: exact match",
+      "edge_cases": [],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_2026-11.csv#line:2"
+      ],
+      "portal": [
+        "gstr2b_2026-11.json#b2b/0/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "T05",
+      "period": "2026-11",
+      "description": "November: late-filed invoice matches the October books entry carried forward",
+      "edge_cases": [
+        "PER-01",
+        "PER-02"
+      ],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [
+        "CARRIED_FORWARD"
+      ],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_2026-10.csv#line:3"
+      ],
+      "portal": [
+        "gstr2b_2026-11.json#b2b/1/inv/0"
+      ],
+      "candidates": []
+    },
+    {
+      "case": "T06",
+      "period": "2026-11",
+      "description": "November: supplier amended the October invoice (B2BA); now matches the books",
+      "edge_cases": [
+        "DOC-06",
+        "DOC-05"
+      ],
+      "status": "GREEN",
+      "type": "MATCHED",
+      "issues": [],
+      "info": [
+        "AMENDED",
+        "CARRIED_FORWARD"
+      ],
+      "rule_action": "ACCEPT",
+      "books": [
+        "purchase_register_2026-10.csv#line:4"
+      ],
+      "portal": [
+        "gstr2b_2026-11.json#b2ba/0/inv/0"
+      ],
+      "candidates": []
+    }
+  ],
+  "expected_hints": []
+}

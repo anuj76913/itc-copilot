@@ -1,0 +1,74 @@
+{
+  "data": {
+    "gstin": "27ZZZCB0001B1Z1",
+    "rtnprd": "112026",
+    "version": "sample-1.0",
+    "gendt": "14-12-2026",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "27ZZZCA0014A1ZZ",
+          "trdnm": "Crème Bakers Supplies",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "CB-4001",
+              "dt": "12-11-2026",
+              "typ": "R",
+              "val": 17700.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 15000.0,
+                  "igst": 0.0,
+                  "cgst": 1350.0,
+                  "sgst": 1350.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "b2ba": [],
+      "cdnr": [
+        {
+          "ctin": "27ZZZCA0006A1ZZ",
+          "trdnm": "Fortune Office Supplies",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "nt": [
+            {
+              "ntnum": "OS-4003",
+              "dt": "13-11-2026",
+              "typ": "C",
+              "val": 2360.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 2000.0,
+                  "igst": 0.0,
+                  "cgst": 180.0,
+                  "sgst": 180.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "impg": []
+    }
+  }
+}

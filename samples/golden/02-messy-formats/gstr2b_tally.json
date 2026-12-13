@@ -1,0 +1,190 @@
+{
+  "data": {
+    "gstin": "27ZZZCB0001B1Z1",
+    "rtnprd": "112026",
+    "version": "sample-1.0",
+    "gendt": "14-12-2026",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "27ZZZCA0001A1Z4",
+          "trdnm": "Alpha Steel Works",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV-3001",
+              "dt": "04-11-2026",
+              "typ": "R",
+              "val": 127440.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 108000.0,
+                  "igst": 0.0,
+                  "cgst": 9720.0,
+                  "sgst": 9720.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27ZZZCA0002A1Z3",
+          "trdnm": "Bharat Packaging",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "BP-3002",
+              "dt": "05-11-2026",
+              "typ": "R",
+              "val": 63720.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 54000.0,
+                  "igst": 0.0,
+                  "cgst": 4860.0,
+                  "sgst": 4860.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27ZZZCA0005A1Z0",
+          "trdnm": "Eastern Electricals",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "0045",
+              "dt": "06-11-2026",
+              "typ": "R",
+              "val": 23600.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 20000.0,
+                  "igst": 0.0,
+                  "cgst": 1800.0,
+                  "sgst": 1800.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27ZZZCA0006A1ZZ",
+          "trdnm": "Fortune Office Supplies",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "OS-3004",
+              "dt": "07-11-2026",
+              "typ": "R",
+              "val": 14160.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 12000.0,
+                  "igst": 0.0,
+                  "cgst": 1080.0,
+                  "sgst": 1080.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "24ZZZCA0004A1Z7",
+          "trdnm": "Deccan Chemicals",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "DC-3008",
+              "dt": "11-11-2026",
+              "typ": "R",
+              "val": 236000.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 200000.0,
+                  "igst": 36000.0,
+                  "cgst": 0.0,
+                  "sgst": 0.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "b2ba": [],
+      "cdnr": [
+        {
+          "ctin": "27ZZZCA0001A1Z4",
+          "trdnm": "Alpha Steel Works",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "nt": [
+            {
+              "ntnum": "CN-3005",
+              "dt": "08-11-2026",
+              "typ": "C",
+              "val": 5900.0,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 5000.0,
+                  "igst": 0.0,
+                  "cgst": 450.0,
+                  "sgst": 450.0,
+                  "cess": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "impg": []
+    }
+  }
+}
