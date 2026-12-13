@@ -1,6 +1,7 @@
 """FastAPI application factory."""
 
 from collections.abc import Awaitable, Callable
+from pathlib import Path
 
 from fastapi import FastAPI, Request, Response
 
@@ -18,6 +19,7 @@ from app.api import (
     samples,
 )
 from app.api.errors import register_error_handlers
+from app.frontend import mount_frontend, page_headers
 from app.logging_config import configure_logging
 from app.settings import Settings, get_settings
 
@@ -49,11 +51,16 @@ def create_app() -> FastAPI:
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault("Referrer-Policy", "no-referrer")
-        if request.url.path.startswith("/api") and not request.url.path.startswith("/api/docs"):
-            response.headers.setdefault("Cache-Control", "no-store")
-            response.headers.setdefault(
-                "Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'"
-            )
+        path = request.url.path
+        if path.startswith("/api"):
+            if not path.startswith("/api/docs"):
+                response.headers.setdefault("Cache-Control", "no-store")
+                response.headers.setdefault(
+                    "Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'"
+                )
+        elif settings.frontend_dist:
+            for key, value in page_headers(path).items():
+                response.headers.setdefault(key, value)
         if settings.secure_cookies:
             response.headers.setdefault(
                 "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
@@ -74,6 +81,8 @@ def create_app() -> FastAPI:
         samples,
     ):
         app.include_router(module.router, prefix="/api")
+    if settings.frontend_dist:  # pages from the same server (Render; deployment-plan C1)
+        mount_frontend(app, Path(settings.frontend_dist))
     return app
 
 

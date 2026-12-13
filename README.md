@@ -47,6 +47,7 @@ All sample data is synthetic: every PAN starts with `ZZZ`.
 | [docs/decisions/](docs/decisions/) | Open decisions D1-D10 and CA rulings |
 | [docs/gstr2b-sample-format.md](docs/gstr2b-sample-format.md) | Sample GSTR-2B JSON format |
 | [docs/operations.md](docs/operations.md) | Running it: environments, sign-in, secrets, backups, alerts, runbook |
+| [docs/deployment-plan.md](docs/deployment-plan.md) | Deploying to Render (Free plan): one service for pages and API, `render.yaml`, steps |
 | [docs/user-guide.md](docs/user-guide.md) | Plain-language guide for accounts staff |
 | [agent/README.md](agent/README.md) | Pickup agent: automatic import from Tally / SAP exports |
 | [evals/README.md](evals/README.md) | AI evaluation set and results |

@@ -1,0 +1,19 @@
+# Build context for Dockerfile.render (repository root). Never send secrets or local data.
+.env
+.env.*
+!.env.example
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/*.db
+**/uploads
+frontend/dist
+evals
+docs
+agent
+.git
+.github
+.scratch

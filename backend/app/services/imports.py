@@ -271,7 +271,16 @@ class ImportService:
             raise ApiError(
                 422, "MAPPING_INVALID", "Unknown fields in mapping.", {"fields": unknown}
             )
-        data = self.storage.load(source_file.storage_id)
+        try:
+            data = self.storage.load(source_file.storage_id)
+        except FileNotFoundError as exc:
+            # On hosts without a persistent disk (Render Free) stored files vanish on restart.
+            raise ApiError(
+                409,
+                "FILE_NOT_STORED",
+                "The original file is no longer stored on this server. Upload it again with "
+                "Replace with corrected file.",
+            ) from exc
         try:
             invoices = self._process_register(
                 source_file,

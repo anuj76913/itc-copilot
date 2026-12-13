@@ -25,6 +25,9 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite:///./local.db"
 
+    # Built React app to serve from this server (Render). Empty: pages come from Vite / nginx.
+    frontend_dist: str = ""
+
     # Groq / AI layer (arch 8.3). Used from Phase 4.
     groq_api_key: SecretStr | None = None
     groq_primary_model: str = "openai/gpt-oss-120b"
@@ -73,6 +76,17 @@ class Settings(BaseSettings):
     session_hours: int = Field(default=12, ge=1, le=24 * 14)
     # Mark the session cookie Secure (HTTPS only). Defaults to on outside local/test.
     cookie_secure: bool | None = None
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def _psycopg_driver(cls, value: object) -> object:
+        """Hosts such as Render give postgresql:// or postgres:// URLs; this app uses the
+        psycopg 3 driver, which SQLAlchemy needs spelled out (deployment-plan C4)."""
+        if isinstance(value, str):
+            for prefix in ("postgresql://", "postgres://"):
+                if value.startswith(prefix):
+                    return "postgresql+psycopg://" + value[len(prefix) :]
+        return value
 
     @field_validator("auth_enabled", "cookie_secure", "demo_samples", mode="before")
     @classmethod

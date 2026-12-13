@@ -92,3 +92,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose build
+      - name: Render image (API + pages in one service)
+        run: docker build -f Dockerfile.render -t itc-copilot-render .
