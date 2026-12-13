@@ -1,8 +1,10 @@
-# ITC Copilot on Render, Free plan (docs/deployment-plan.md).
+# ITC Copilot on Render, Free plan, as a public demo (docs/deployment-plan.md).
 # One web service serves the API and the pages; Postgres holds the data.
+# APP_ENV=demo: no sign-in (anyone with the link uses the app as one demo admin), sample data
+# on, AI off. Synthetic data only: never upload real invoices to this setup.
 # Free plan limits: the service sleeps after 15 minutes without traffic (about a minute to
 # wake), uploaded files are lost on restart, and the free database expires 30 days after
-# creation and has no backups. Synthetic demo data only.
+# creation and has no backups.
 services:
   - type: web
     name: itc-copilot
@@ -15,23 +17,15 @@ services:
     autoDeployTrigger: checksPass
     envVars:
       - key: APP_ENV
-        value: staging # sign-in required, Secure cookies, HSTS
+        value: demo # no sign-in; HTTPS-only cookies and HSTS; refuses to start with AI on
       - key: DEMO_SAMPLES
         value: "true" # "Try it with sample data" on the Import page
       - key: DATABASE_URL
         fromDatabase:
           name: itc-copilot-db
           property: connectionString
-      - key: BOOTSTRAP_ADMIN_EMAIL
-        sync: false # entered in the dashboard: your sign-in e-mail
-      - key: BOOTSTRAP_ADMIN_PASSWORD
-        sync: false # entered in the dashboard: at least 10 characters
-      - key: BOOTSTRAP_ORG_NAME
-        value: Demo Traders
       - key: AI_ENABLED
-        value: "false" # set "true" after adding GROQ_API_KEY
-      - key: GROQ_API_KEY
-        sync: false # optional; never commit it
+        value: "false" # must stay off: a public link must not spend an AI key
       - key: LOG_LEVEL
         value: INFO
 

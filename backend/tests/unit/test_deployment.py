@@ -63,6 +63,36 @@ def test_pages_and_api_share_one_server(served: TestClient) -> None:
     assert served.get("/api/health").headers["cache-control"] == "no-store"
 
 
+def test_public_demo_opens_without_sign_in_but_guards_the_rest(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.main import check_settings, create_app
+
+    demo = Settings(_env_file=None, app_env="demo")  # type: ignore[call-arg]
+    assert not demo.auth_required and demo.secure_cookies and demo.samples_enabled
+    with pytest.raises(RuntimeError, match="AI_ENABLED"):
+        check_settings(Settings(_env_file=None, app_env="demo", ai_enabled=True))  # type: ignore[call-arg]
+    with pytest.raises(RuntimeError, match="DEMO_SAMPLES"):
+        check_settings(Settings(_env_file=None, app_env="demo", demo_samples=False))  # type: ignore[call-arg]
+
+    monkeypatch.setenv("APP_ENV", "demo")
+    get_settings.cache_clear()
+    Base.metadata.create_all(get_engine())
+    client = TestClient(create_app())
+    me = client.get("/api/auth/me").json()
+    assert me["auth_enabled"] is False and me["organisation"] == "Demo Traders"
+    assert (
+        client.post(
+            "/api/auth/login", json={"email": "a@b.example", "password": "x" * 12}
+        ).status_code
+        == 409
+    )
+    loaded = client.post("/api/samples/core/load")
+    assert loaded.status_code == 200, loaded.text
+    assert client.get(f"/api/runs/{loaded.json()['open_run_id']}").json()["status"] == "MATCHED"
+    assert "max-age" in client.get("/api/health").headers["strict-transport-security"]
+
+
 def test_bootstrap_admin_creates_once_and_never_overwrites(
     client: TestClient, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -123,4 +153,5 @@ def test_render_image_keeps_secrets_out_and_starts_correctly() -> None:
     assert "${PORT:-10000}" in start and "--proxy-headers" in start
     assert 'FORWARDED_ALLOW_IPS="*"' in dockerfile
     blueprint = (REPO_ROOT / "render.yaml").read_text()
-    assert "plan: free" in blueprint and "GROQ_API_KEY" in blueprint and "sync: false" in blueprint
+    assert "plan: free" in blueprint and "value: demo" in blueprint
+    assert 'AI_ENABLED\n        value: "false"' in blueprint and "GROQ_API_KEY" not in blueprint

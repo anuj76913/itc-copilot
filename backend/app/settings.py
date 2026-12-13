@@ -19,7 +19,9 @@ class Settings(BaseSettings):
         env_file=("../.env", ".env"), env_file_encoding="utf-8", extra="ignore"
     )
 
-    app_env: Literal["local", "test", "staging", "production"] = "local"
+    # "demo": a public showcase with synthetic sample data only (deployment-plan.md). No
+    # sign-in (everyone is one demo admin), samples on, AI off, HTTPS-only cookies.
+    app_env: Literal["local", "test", "demo", "staging", "production"] = "local"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     app_version: str = "0.1.0"
 
@@ -70,8 +72,8 @@ class Settings(BaseSettings):
     itc_deadline_day: int = Field(default=30, ge=1, le=31)
     itc_deadline_warn_days: int = Field(default=60, ge=0, le=365)
 
-    # Sign-in (SEC-04). Off only for local single-user use and tests; always on in staging
-    # and production (the app refuses to start otherwise).
+    # Sign-in (SEC-04). Off for local single-user use, tests and the public demo; always on
+    # in staging and production (the app refuses to start otherwise).
     auth_enabled: bool | None = None
     session_hours: int = Field(default=12, ge=1, le=24 * 14)
     # Mark the session cookie Secure (HTTPS only). Defaults to on outside local/test.
@@ -108,7 +110,7 @@ class Settings(BaseSettings):
     @property
     def secure_cookies(self) -> bool:
         if self.cookie_secure is None:
-            return self.app_env in ("staging", "production")
+            return self.app_env in ("demo", "staging", "production")
         return self.cookie_secure
 
 

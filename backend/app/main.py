@@ -25,9 +25,17 @@ from app.settings import Settings, get_settings
 
 
 def check_settings(settings: Settings) -> None:
-    """Refuse to start a shared environment without sign-in (SEC-04)."""
+    """Refuse to start a shared environment without sign-in (SEC-04), and a public demo
+    that could spend the AI key or show anything but sample data."""
     if settings.app_env in ("staging", "production") and not settings.auth_required:
         raise RuntimeError("AUTH_ENABLED must be on in staging and production.")
+    if settings.app_env == "demo":
+        if settings.ai_enabled:
+            raise RuntimeError(
+                "AI_ENABLED must be off in demo: anyone with the link could use the Groq key."
+            )
+        if not settings.samples_enabled:
+            raise RuntimeError("DEMO_SAMPLES must be on in demo: it is for sample data only.")
 
 
 def create_app() -> FastAPI:

@@ -10,15 +10,16 @@ This guide covers the minimum needed to run ITC Copilot safely with real data.
 
 ## 1. Environments
 
-| | Local | Staging | Production |
-|---|---|---|---|
-| `APP_ENV` | `local` | `staging` | `production` |
-| Sign-in | off (one default admin) | **always on** | **always on** |
-| Cookies | plain HTTP allowed | Secure (HTTPS only) | Secure (HTTPS only) |
-| Database | SQLite or Docker PostgreSQL | Managed PostgreSQL | Managed PostgreSQL |
-| Data | synthetic only | synthetic or consented pilot data | customer data |
+| | Local | Public demo | Staging | Production |
+|---|---|---|---|---|
+| `APP_ENV` | `local` | `demo` | `staging` | `production` |
+| Sign-in | off (one default admin) | off (one *Demo user*) | **always on** | **always on** |
+| Cookies | plain HTTP allowed | Secure (HTTPS only) | Secure (HTTPS only) | Secure (HTTPS only) |
+| Database | SQLite or Docker PostgreSQL | Render Postgres (Free) | Managed PostgreSQL | Managed PostgreSQL |
+| Data | synthetic only | **built-in samples only** | synthetic or consented pilot data | customer data |
 
-- The backend **refuses to start** in staging or production if `AUTH_ENABLED=false`.
+- The backend **refuses to start** in staging or production if `AUTH_ENABLED=false`, and in
+  demo if `AI_ENABLED=true` or `DEMO_SAMPLES=false` (see [deployment-plan.md](deployment-plan.md)).
 - Staging must use the same images, settings (apart from secrets and URLs) and migrations
   as production. Promote the same build from staging to production.
 - Run migrations before starting a new version: `uv run alembic upgrade head`.
@@ -29,7 +30,7 @@ This guide covers the minimum needed to run ITC Copilot safely with real data.
 ## 2. HTTPS, headers and cookies
 
 - Terminate TLS at the load balancer or reverse proxy; redirect HTTP to HTTPS.
-- The API adds `Strict-Transport-Security` (staging/production), `X-Frame-Options: DENY`,
+- The API adds `Strict-Transport-Security` (demo/staging/production), `X-Frame-Options: DENY`,
   `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, and for API responses
   `Cache-Control: no-store` and a deny-all `Content-Security-Policy`.
 - Serve the frontend and `/api` from the **same origin** (as the Docker/nginx setup does).

@@ -95,6 +95,8 @@ uv run python -m scripts.create_user --org "Demo Traders" --email you@example.co
 ```
 
 Staging and production always require sign-in; see [docs/operations.md](docs/operations.md).
+The public demo (`APP_ENV=demo`, [docs/deployment-plan.md](docs/deployment-plan.md)) has no
+sign-in, sample data only and AI off.
 
 ## Checks (same as CI)
 

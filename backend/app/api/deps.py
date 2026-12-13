@@ -2,8 +2,8 @@
 
 With sign-in on (always in staging and production), the session cookie decides the user;
 changing requests must also carry the ``X-ITC-Client`` header, which a cross-site form or
-image cannot send (CSRF). With sign-in off (local single-user use and tests), every
-request runs as one default admin in a default organisation, created on first use.
+image cannot send (CSRF). With sign-in off (local single-user use, tests and the public
+demo), every request runs as one default admin in a default organisation, created on first use.
 Every query is scoped by the user's ``org_id`` either way.
 """
 
@@ -62,10 +62,13 @@ def require_admin(ctx: RequestContext = Depends(get_context)) -> RequestContext:
 def _default_user(session: Session) -> User:
     user = session.scalars(select(User).where(User.email == DEFAULT_USER_EMAIL)).first()
     if user is None:
-        org = Organisation(name=DEFAULT_ORG_NAME, buyer_gstins=[], settings={})
+        demo = get_settings().app_env == "demo"
+        org_name = "Demo Traders" if demo else DEFAULT_ORG_NAME
+        org = Organisation(name=org_name, buyer_gstins=[], settings={})
         session.add(org)
         session.flush()
-        user = User(org_id=org.id, name="Local user", email=DEFAULT_USER_EMAIL, role="ADMIN")
+        name = "Demo user" if demo else "Local user"
+        user = User(org_id=org.id, name=name, email=DEFAULT_USER_EMAIL, role="ADMIN")
         session.add(user)
         session.commit()
     return user
